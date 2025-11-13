@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Desa Keboharan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .admin-panel {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-blue-50 font-sans">
+  <div id="app" class="min-h-full"><header class="bg-blue-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+     <div class="flex justify-between items-center">
+      <div class="flex items-center">
+       <div class="flex-shrink-0 w-10 h-10 mr-3">
+        <svg id="default-logo" class="w-full h-full text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: block;">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+        </svg>
+        <img id="custom-logo" class="w-full h-full object-cover rounded-full" src="" alt="Logo Desa" style="display: none;">
+       </div>
+       <div>
+        <h1 id="village-name" class="text-xl font-bold">Desa Keboharan</h1>
+        <p id="village-tagline" class="text-xs opacity-80">Desa yang Maju dan Sejahtera</p>
+       </div>
+      </div>
+      <button id="admin-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-md">
+       Admin
+      </button>
+     </div>
+    </div>
+   </header>
+   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <section class="bg-white p-6 rounded-xl shadow-lg mb-8 fade-in">
+     <h2 id="welcome-title" class="text-2xl font-bold text-gray-800 mb-3">Selamat Datang di Desa Keboharan</h2>
+     <p id="welcome-text" class="text-gray-600 leading-relaxed">Desa Keboharan adalah desa yang terletak di wilayah yang strategis dengan masyarakat yang ramah dan gotong royong. Kami berkomitmen untuk terus berkembang dan memberikan pelayanan terbaik kepada seluruh warga.</p>
+    </section>
+    <section class="mb-8 fade-in">
+     <div class="flex justify-between items-end mb-4 border-b pb-2">
+      <h2 class="text-xl font-bold text-gray-800">Berita dan Pengumuman Terbaru</h2>
+      <p id="news-count" class="text-sm text-gray-500">0 berita</p>
+     </div>
+     <div id="news-list" class="space-y-6 bg-white p-6 rounded-xl shadow-lg">
+      <div class="text-center py-8 text-gray-500">
+       <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+       </svg>
+       <p>Memuat berita...</p>
+      </div>
+     </div>
+    </section>
+   </main>
+   <div id="admin-panel" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+    <div class="admin-panel fixed right-0 top-0 h-full w-full max-w-md shadow-2xl p-6 text-white overflow-y-auto transform translate-x-full transition-transform duration-300" style="background-color: rgb(30, 64, 175);">
+     <div class="flex justify-between items-center border-b pb-3 mb-6">
+      <h3 class="text-2xl font-bold">Panel Admin Desa</h3>
+      <button id="close-admin" class="text-white hover:text-gray-200 transition duration-300">
+       <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+       </svg>
+      </button>
+     </div>
+     <form id="admin-login-form" class="space-y-4" style="display: block;">
+      <h4 class="text-xl font-semibold mb-4">Login Admin</h4>
+      <div>
+       <label for="username" class="block text-sm font-medium mb-1">Username</label>
+       <input type="text" id="username" name="username" class="w-full px-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500 focus:border-blue-500" required value="admin">
+      </div>
+      <div>
+       <label for="password" class="block text-sm font-medium mb-1">Password</label>
+       <input type="password" id="password" name="password" class="w-full px-3 py-2 rounded-lg text-gray-800 focus:ring-blue-500 focus:border-blue-500" required value="admin">
+      </div>
+      <div id="login-error" class="text-sm text-red-300 hidden"></div>
+      <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition duration-300">
+       Login
+      </button>
+     </form>
+     <div id="admin-dashboard" class="hidden space-y-8">
+      <div>
+       <h4 class="text-xl font-semibold mb-4 border-b pb-2">Publikasikan Berita Baru</h4>
+       <form id="news-form" class="space-y-4">
+        <div>
+         <label for="news-title" class="block text-sm font-medium mb-1">Judul Berita</label>
+         <input type="text" id="news-title" name="title" class="w-full px-3 py-2 rounded-lg text-gray-800" required>
+        </div>
+        <div>
+         <label for="news-content" class="block text-sm font-medium mb-1">Isi Berita</label>
+         <textarea id="news-content" name="content" rows="4" class="w-full px-3 py-2 rounded-lg text-gray-800" required></textarea>
+        </div>
+        <div>
+         <label for="news-category" class="block text-sm font-medium mb-1">Kategori</label>
+         <select id="news-category" name="category" class="w-full px-3 py-2 rounded-lg text-gray-800" required>
+          <option value="berita">Berita</option>
+          <option value="pengumuman">Pengumuman</option>
+          <option value="kegiatan">Kegiatan</option>
+         </select>
+        </div>
+        <button type="submit" id="submit-news" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition duration-300 flex items-center justify-center">
+         <span class="submit-text">Publikasikan</span>
+         <span class="loading-text hidden">Memproses...</span>
+        </button>
+       </form>
+       <button id="load-sample-news" class="mt-4 w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 rounded-lg transition duration-300 text-sm">
+        Muat Berita Contoh (5 Berita)
+       </button>
+      </div>
+      <div class="border-t pt-6">
+       <h4 class="text-xl font-semibold mb-4 border-b pb-2">Atur Logo Desa</h4>
+       <form id="logo-form" class="space-y-4">
+        <div>
+         <label for="logo-url" class="block text-sm font-medium mb-1">URL Gambar Logo</label>
+         <input type="url" id="logo-url" name="logo_url" class="w-full px-3 py-2 rounded-lg text-gray-800" placeholder="https://example.com/logo.png">
+        </div>
+        <div class="flex space-x-2">
+         <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition duration-300">
+          Terapkan Logo
+         </button>
+         <button type="button" id="reset-logo" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-semibold py-2 rounded-lg transition duration-300">
+          Reset ke Default
+         </button>
+        </div>
+       </form>
+      </div>
+      <div class="border-t pt-6">
+       <button id="logout-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded-lg transition duration-300">
+        Logout
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Configuration
+        const defaultConfig = {
+            village_logo: "",
+            village_name: "Desa Keboharan",
+            village_tagline: "Desa yang Maju dan Sejahtera",
+            welcome_title: "Selamat Datang di Desa Keboharan",
+            welcome_text: "Desa Keboharan adalah desa yang terletak di wilayah yang strategis dengan masyarakat yang ramah dan gotong royong. Kami berkomitmen untuk terus berkembang dan memberikan pelayanan terbaik kepada seluruh warga.",
+            background_color: "#eff6ff",
+            primary_color: "#1e40af",
+            secondary_color: "#ffffff",
+            text_color: "#374151",
+            accent_color: "#3b82f6"
+        };
+
+        let currentData = [];
+        let isLoggedIn = false;
+        // Kunci unik untuk Local Storage
+        const LOCAL_STORAGE_KEY = 'desaKeboharanNews'; 
+
+        // ----------------------------------------------------------------------
+        // --- FUNGSI LOCAL STORAGE (TAMBAHAN UTAMA) ---
+        // ----------------------------------------------------------------------
+
+        /**
+         * Mengambil data berita dari Local Storage.
+         * @returns {Array} Data berita.
+         */
+        function getNewsFromLocalStorage() {
+            try {
+                const data = localStorage.getItem(LOCAL_STORAGE_KEY);
+                // Jika data ada, parse JSON, jika tidak, kembalikan array kosong.
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error("Error reading from Local Storage", e);
+                return [];
+            }
+        }
+
+        /**
+         * Menyimpan data berita ke Local Storage.
+         * @param {Array} newsData Data berita yang akan disimpan.
+         */
+        function saveNewsToLocalStorage(newsData) {
+            try {
+                // Simpan data sebagai string JSON
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newsData));
+            } catch (e) {
+                console.error("Error writing to Local Storage", e);
+            }
+        }
+        
+        // ----------------------------------------------------------------------
+        // --- MOCK DATA SDK FALLBACK ---
+        // ----------------------------------------------------------------------
+        // Jika window.dataSdk tidak ada, kita gunakan implementasi Local Storage ini
+        const localStorageDataSdk = {
+            // Inisialisasi: memuat data awal dari LS
+            init: async (handler) => {
+                const initialData = getNewsFromLocalStorage();
+                // Memanggil handler untuk memperbarui UI dengan data dari LS
+                handler.onDataChanged(initialData); 
+                return { isOk: true };
+            },
+            // Membuat data baru di LS
+            create: async (item) => {
+                const data = getNewsFromLocalStorage();
+                // Batasan Local Storage: batasi jumlah item untuk performa
+                if (data.length >= 999) { 
+                     return { isOk: false, error: 'Maximum item limit reached in Local Storage (999)' };
+                }
+                data.push(item);
+                saveNewsToLocalStorage(data);
+                dataHandler.onDataChanged(data); // Memperbarui UI
+                return { isOk: true };
+            },
+            // Fungsi lain (update, delete, dll) dapat ditambahkan di sini
+        };
+
+        // ----------------------------------------------------------------------
+        // --- DATA SDK Handler ---
+        // ----------------------------------------------------------------------
+        const dataHandler = {
+            onDataChanged(data) {
+                currentData = data;
+                renderNews(data);
+                updateNewsCount(data.length);
+            }
+        };
+
+        // ----------------------------------------------------------------------
+        // --- ELEMENT SDK Implementation ---
+        // ----------------------------------------------------------------------
+        
+        // Logo management functions
+        function updateLogo(logoUrl) {
+            const defaultLogo = document.getElementById('default-logo');
+            const customLogo = document.getElementById('custom-logo');
+            
+            if (logoUrl && logoUrl.trim() !== '') {
+                customLogo.src = logoUrl;
+                customLogo.style.display = 'block';
+                defaultLogo.style.display = 'none';
+            } else {
+                customLogo.style.display = 'none';
+                defaultLogo.style.display = 'block';
+            }
+        }
+
+        function resetToDefaultLogo() {
+            const defaultLogo = document.getElementById('default-logo');
+            const customLogo = document.getElementById('custom-logo');
+            
+            customLogo.style.display = 'none';
+            defaultLogo.style.display = 'block';
+            if (window.elementSdk) {
+                window.elementSdk.setConfig({ village_logo: "" });
+            } else {
+                 // Hanya update tampilan jika SDK tidak ada
+                 updateLogo("");
+            }
+        }
+
+        // Sample news data (Tidak berubah)
+        const sampleNewsData = [
+            {
+                id: "1",
+                title: "Pembukaan Pendaftaran Program Bantuan Sosial 2024",
+                content: "Pemerintah Desa Keboharan membuka pendaftaran program bantuan sosial untuk tahun 2024. Program ini ditujukan untuk keluarga kurang mampu dan lansia. Pendaftaran dibuka mulai tanggal 15 Januari hingga 31 Januari 2024 di Kantor Desa.",
+                category: "pengumuman",
+                date: new Date('2024-01-10').toISOString(),
+                author: "Admin Desa"
+            },
+            {
+                id: "2", 
+                title: "Gotong Royong Pembersihan Lingkungan Desa",
+                content: "Mengundang seluruh warga Desa Keboharan untuk berpartisipasi dalam kegiatan gotong royong pembersihan lingkungan yang akan dilaksanakan pada hari Minggu, 21 Januari 2024 pukul 07.00 WIB. Mari bersama-sama menjaga kebersihan desa kita.",
+                category: "kegiatan",
+                date: new Date('2024-01-12').toISOString(),
+                author: "Kepala Desa"
+            },
+            {
+                id: "3",
+                title: "Peluncuran Website Resmi Desa Keboharan",
+                content: "Dengan bangga kami mengumumkan peluncuran website resmi Desa Keboharan. Website ini akan menjadi sarana informasi dan komunikasi antara pemerintah desa dengan masyarakat. Melalui website ini, warga dapat mengakses berbagai informasi terkini tentang kegiatan dan program desa.",
+                category: "berita",
+                date: new Date('2024-01-08').toISOString(),
+                author: "Tim IT Desa"
+            },
+            {
+                id: "4",
+                title: "Pelatihan Keterampilan Menjahit untuk Ibu-Ibu PKK",
+                content: "Dinas Pemberdayaan Masyarakat bekerjasama dengan PKK Desa Keboharan akan mengadakan pelatihan keterampilan menjahit. Pelatihan akan dilaksanakan selama 5 hari mulai tanggal 25-29 Januari 2024 di Balai Desa. Peserta akan mendapat sertifikat dan starter kit menjahit.",
+                category: "kegiatan",
+                date: new Date('2024-01-14').toISOString(),
+                author: "Ketua PKK"
+            },
+            {
+                id: "5",
+                title: "Jadwal Pelayanan Administrasi Selama Bulan Ramadan",
+                content: "Mengingat akan memasuki bulan suci Ramadan, kami informasikan perubahan jadwal pelayanan administrasi desa. Pelayanan akan dimulai pukul 08.00-15.00 WIB dengan istirahat pukul 12.00-13.00 WIB. Pelayanan tetap tersedia setiap hari kerja.",
+                category: "pengumuman",
+                date: new Date('2024-01-16').toISOString(),
+                author: "Sekretaris Desa"
+            }
+        ];
+
+        // Element SDK Implementation (untuk konfigurasi warna dan teks)
+        async function onConfigChange(config) {
+            const villageLogo = config.village_logo || defaultConfig.village_logo;
+            const villageName = config.village_name || defaultConfig.village_name;
+            const villageTagline = config.village_tagline || defaultConfig.village_tagline;
+            const welcomeTitle = config.welcome_title || defaultConfig.welcome_title;
+            const welcomeText = config.welcome_text || defaultConfig.welcome_text;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            // Update logo
+            updateLogo(villageLogo);
+            // Update text content
+            document.getElementById('village-name').textContent = villageName;
+            document.getElementById('village-tagline').textContent = villageTagline;
+            document.getElementById('welcome-title').textContent = welcomeTitle;
+            document.getElementById('welcome-text').textContent = welcomeText;
+
+            // Update colors
+            document.body.style.backgroundColor = backgroundColor;
+            // Update header colors
+            const header = document.querySelector('header');
+            header.style.backgroundColor = primaryColor;
+            
+            // Update card backgrounds
+            const cards = document.querySelectorAll('.bg-white');
+            cards.forEach(card => {
+                card.style.backgroundColor = secondaryColor;
+            });
+            // Update text colors
+            const textElements = document.querySelectorAll('.text-gray-700, .text-gray-600, .text-gray-800');
+            textElements.forEach(el => {
+                // Cek apakah elemen ada di dalam header (untuk menghindari tumpang tindih warna)
+                if (!el.closest('header') && !el.closest('#admin-panel')) {
+                     el.style.color = textColor;
+                }
+            });
+            // Update accent colors
+            const buttons = document.querySelectorAll('.bg-blue-600, .bg-blue-500, .border-blue-500, .text-blue-800');
+            buttons.forEach(btn => {
+                if(btn.tagName === 'BUTTON' || btn.tagName === 'A') {
+                    // Update tombol
+                    btn.style.backgroundColor = accentColor;
+                } else if (btn.classList.contains('border-blue-500')) {
+                    // Update garis batas berita
+                     btn.style.borderColor = accentColor;
+                } else if (btn.classList.contains('text-blue-800')) {
+                     // Update teks/judul berita
+                     btn.style.color = accentColor;
+                }
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    { get: () => config.background_color || defaultConfig.background_color, set: (value) => { if (window.elementSdk) { window.elementSdk.setConfig({ background_color: value }); } } },
+                    { get: () => config.primary_color || defaultConfig.primary_color, set: (value) => { if (window.elementSdk) { window.elementSdk.setConfig({ primary_color: value }); } } },
+                    { get: () => config.secondary_color || defaultConfig.secondary_color, set: (value) => { if (window.elementSdk) { window.elementSdk.setConfig({ secondary_color: value }); } } },
+                    { get: () => config.text_color || defaultConfig.text_color, set: (value) => { if (window.elementSdk) { window.elementSdk.setConfig({ text_color: value }); } } },
+                    { get: () => config.accent_color || defaultConfig.accent_color, set: (value) => { if (window.elementSdk) { window.elementSdk.setConfig({ accent_color: value }); } } }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["village_name", config.village_name || defaultConfig.village_name],
+                ["village_tagline", config.village_tagline || defaultConfig.village_tagline],
+                ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+                ["welcome_text", config.welcome_text || defaultConfig.welcome_text]
+            ]);
+        }
+
+        // ----------------------------------------------------------------------
+        // --- APP INITIALIZATION ---
+        // ----------------------------------------------------------------------
+        async function initializeApp() {
+            try {
+                // Pilih SDK yang tersedia (asli atau fallback Local Storage)
+                const sdkToUse = window.dataSdk || localStorageDataSdk;
+
+                // Inisialisasi Data Handling
+                const initResult = await sdkToUse.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data handling");
+                }
+
+
+                // Initialize Element SDK (Jika ada)
+                if (window.elementSdk) {
+                    await window.elementSdk.init({
+                        defaultConfig,
+                        onConfigChange,
+                        mapToCapabilities,
+                        mapToEditPanelValues
+                    });
+                } else {
+                    // Panggil onConfigChange secara manual untuk menerapkan konfigurasi default
+                    onConfigChange(defaultConfig);
+                }
+            } catch (error) {
+                console.error("Failed to initialize SDKs/App:", error);
+                // Terapkan data fallback jika inisialisasi gagal
+                dataHandler.onDataChanged(getNewsFromLocalStorage());
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // --- UI Rendering ---
+        // ----------------------------------------------------------------------
+        function renderNews(newsData) {
+            const newsList = document.getElementById('news-list');
+            if (newsData.length === 0) {
+                newsList.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                        </svg>
+                        <p>Belum ada berita yang dipublikasikan</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedNews = [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date));
+            newsList.innerHTML = sortedNews.map(news => `
+                <div class="border-l-4 border-blue-500 pl-4 py-3 fade-in">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-semibold text-blue-800">${news.title}</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">${news.category}</span>
+                    </div>
+                    <p class="text-gray-600 mb-2">${news.content}</p>
+                    <div class="flex justify-between items-center text-sm text-gray-500">
+                        <span>Oleh: ${news.author}</span>
+                        <span>${formatDate(news.date)}</span>
+                    </div>
+                </div>
+            `).join('');
+             // Terapkan warna accent setelah rendering
+            onConfigChange(window.elementSdk?.getConfig() || defaultConfig);
+        }
+
+        function updateNewsCount(count) {
+            document.getElementById('news-count').textContent = `${count} berita`;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // ----------------------------------------------------------------------
+        // --- Admin Functionality ---
+        // ----------------------------------------------------------------------
+        function showAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            const dashboard = panel.querySelector('.admin-panel');
+            panel.classList.remove('hidden');
+             // Trigger transition
+            setTimeout(() => {
+                dashboard.style.transform = 'translateX(0)';
+            }, 10);
+        }
+
+        function hideAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            const dashboard = panel.querySelector('.admin-panel');
+            // Trigger reverse transition
+            dashboard.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                panel.classList.add('hidden');
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                document.getElementById('login-error').classList.add('hidden');
+                isLoggedIn = false;
+            }, 300); // Waktu harus sesuai dengan transisi CSS
+        }
+
+        function showDashboard() {
+            document.getElementById('admin-login-form').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            isLoggedIn = true;
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('login-error');
+            // Simple demo login (admin/admin)
+            if (username === 'admin' && password === 'admin') {
+                showDashboard();
+                errorDiv.classList.add('hidden');
+            } else {
+                errorDiv.textContent = 'Username atau password salah!';
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // --- Form Handlers ---
+        // ----------------------------------------------------------------------
+
+        // FUNGSI INI SUDAH DIMODIFIKASI UNTUK MENGGUNAKAN LOCAL STORAGE FALLBACK
+        async function handleNewsSubmit(event) {
+            event.preventDefault();
+
+            // Pilih SDK yang tersedia (asli atau fallback Local Storage)
+            const sdkToUse = window.dataSdk || localStorageDataSdk;
+
+            if (currentData.length >= 999) { 
+                showToast('Batas maksimum 999 berita telah tercapai. Silakan hapus beberapa berita terlebih dahulu.', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-news');
+            const submitText = submitBtn.querySelector('.submit-text');
+            const loadingText = submitBtn.querySelector('.loading-text');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.classList.add('hidden');
+            loadingText.classList.remove('hidden');
+            
+            const title = document.getElementById('news-title').value;
+            const content = document.getElementById('news-content').value;
+            const category = document.getElementById('news-category').value;
+            const newsData = {
+                id: Date.now().toString(),
+                title: title,
+                content: content,
+                category: category,
+                date: new Date().toISOString(),
+                author: 'Admin Desa'
+            };
+            
+            try {
+                const result = await sdkToUse.create(newsData); 
+                
+                if (result.isOk) {
+                    // Reset form
+                    document.getElementById('news-form').reset();
+                    showToast('Berita berhasil dipublikasikan!', 'success');
+                } else {
+                    showToast(result.error || 'Gagal menyimpan berita. Silakan coba lagi.', 'error');
+                }
+            } catch (error) {
+                showToast('Terjadi kesalahan saat menyimpan berita. Silakan coba lagi.', 'error');
+            } finally {
+                // Hide loading state
+                submitBtn.disabled = false;
+                submitText.classList.remove('hidden');
+                loadingText.classList.add('hidden');
+            }
+        }
+
+        async function handleLogoUpdate(event) {
+            event.preventDefault();
+            const logoUrl = document.getElementById('logo-url').value.trim();
+            
+            if (logoUrl && !isValidUrl(logoUrl)) {
+                showToast('URL logo tidak valid. Pastikan menggunakan format yang benar.', 'error');
+                return;
+            }
+            
+            if (window.elementSdk) {
+                await window.elementSdk.setConfig({ village_logo: logoUrl });
+                showToast('Logo berhasil diperbarui!', 'success');
+                document.getElementById('logo-form').reset();
+            } else {
+                // Jika Element SDK tidak ada, terapkan perubahan langsung
+                 updateLogo(logoUrl);
+                 showToast('Logo diperbarui di tampilan lokal!', 'success');
+                 document.getElementById('logo-form').reset();
+            }
+        }
+
+        // FUNGSI INI SUDAH DIMODIFIKASI UNTUK MENGGUNAKAN LOCAL STORAGE FALLBACK
+        async function loadSampleNews() {
+            const sdkToUse = window.dataSdk || localStorageDataSdk;
+
+            const loadBtn = document.getElementById('load-sample-news');
+            const originalText = loadBtn.textContent;
+            
+            // Show loading state
+            loadBtn.disabled = true;
+            loadBtn.textContent = 'Memuat...';
+            
+            try {
+                let successCount = 0;
+                let errorCount = 0;
+                
+                for (const newsItem of sampleNewsData) {
+                    // Cek apakah berita dengan ID ini sudah ada di currentData
+                    const existingNews = currentData.find(item => item.id === newsItem.id);
+                    if (existingNews) {
+                        continue; // Skip jika sudah ada
+                    }
+                    
+                    if (currentData.length + successCount >= 999) {
+                        showToast('Batas maksimum 999 berita tercapai. Beberapa berita tidak dapat dimuat.', 'error');
+                        break;
+                    }
+                    
+                    const result = await sdkToUse.create(newsItem);
+                    if (result.isOk) {
+                        successCount++;
+                    } else {
+                        errorCount++;
+                    }
+                }
+                
+                if (successCount > 0) {
+                    showToast(`${successCount} berita contoh berhasil dimuat!`, 'success');
+                } else if (errorCount > 0) {
+                    showToast('Gagal memuat berita contoh', 'error');
+                } else {
+                    showToast('Semua berita contoh sudah ada', 'info');
+                }
+                
+            } catch (error) {
+                showToast('Terjadi kesalahan saat memuat berita contoh', 'error');
+            } finally {
+                // Reset button state
+                loadBtn.disabled = false;
+                loadBtn.textContent = originalText;
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // --- Utility Functions (Tidak Berubah) ---
+        // ----------------------------------------------------------------------
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 fade-in ${
+                type === 'success' ?
+                'bg-green-500' : 
+                type === 'error' ?
+                'bg-red-500' : 'bg-blue-500'
+            }`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // ----------------------------------------------------------------------
+        // --- Event Listeners ---
+        // ----------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            
+            // Admin panel controls
+            document.getElementById('admin-btn').addEventListener('click', showAdminPanel);
+            document.getElementById('close-admin').addEventListener('click', hideAdminPanel);
+            document.getElementById('logout-btn').addEventListener('click', hideAdminPanel);
+  
+            // Forms
+            document.getElementById('admin-login-form').addEventListener('submit', handleLogin);
+            document.getElementById('news-form').addEventListener('submit', handleNewsSubmit);
+            document.getElementById('logo-form').addEventListener('submit', handleLogoUpdate);
+            document.getElementById('reset-logo').addEventListener('click', resetToDefaultLogo);
+            document.getElementById('load-sample-news').addEventListener('click', loadSampleNews);
+            
+            // Close panel when clicking outside
+            document.getElementById('admin-panel').addEventListener('click', function(e) {
+                // Tutup panel hanya jika klik terjadi di luar konten sidebar
+                if (e.target === this) {
+                    hideAdminPanel();
+                }
+            });
+        });
+    </script>
+ </body>
+</html>
